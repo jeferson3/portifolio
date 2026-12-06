@@ -4,20 +4,20 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "create:css":  "[ -f css/style.css ] || touch css/style.css",
-    "compile:scss": "node-sass sass/main.scss css/style.css",
-    "compile-watch:scss": "node-sass sass/main.scss css/style.css -w",
+    "create:css": "[ -f css/style.css ] || touch css/style.css",
+    "compile:scss": "sass sass/main.scss css/style.css --no-source-map",
+    "compile-watch:scss": "sass --watch sass/main.scss:css/style.css --no-source-map",
+    "compress:css": "sass css/style.css css/style.css --style=compressed --no-source-map",
     "prefix:css": "postcss --use autoprefixer -b 'last 10 versions' css/style.css -o css/style.css",
     "dev": "npm-run-all create:css compile:scss",
-    "compress:css": "node-sass css/style.css css/style.css --output-style compressed",
     "build": "npm-run-all create:css compile:scss prefix:css compress:css",
     "watch": "npm-run-all create:css compile:scss compile-watch:scss"
   },
   "author": "",
   "devDependencies": {
     "autoprefixer": "^10.3.1",
-    "node-sass": "^6.0.1",
     "npm-run-all": "^4.1.5",
-    "postcss-cli": "^8.3.1"
+    "postcss-cli": "^8.3.1",
+    "sass": "^1.108.2"
   }
 }
